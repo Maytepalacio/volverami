@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volver a Mí — Experiencia Interactiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8b4b8;
+    --rose-deep: #d4878d;
+    --rose-light: #f5dde0;
+    --beige: #f7f0e8;
+    --beige-dark: #e8ddd0;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-pale: #f5eed8;
+    --brown: #7a5c4e;
+    --text: #5a4a42;
+    --text-light: #9a8880;
+    --white: #fffdf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--beige);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* SCREENS */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== WELCOME SCREEN ===== */
+  #screen-welcome {
+    background: linear-gradient(160deg, var(--rose-light) 0%, var(--beige) 50%, var(--gold-pale) 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #screen-welcome::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,180,184,0.4), transparent 70%);
+    border-radius: 50%;
+  }
+
+  #screen-welcome::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(201,168,76,0.2), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .wave-decoration {
+    font-size: 28px;
+    color: var(--rose-deep);
+    letter-spacing: 8px;
+    margin-bottom: 16px;
+    animation: fadeIn 1s ease;
+  }
+
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--brown);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: slideUp 0.8s ease;
+  }
+
+  .welcome-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 32px;
+    animation: slideUp 0.9s ease;
+  }
+
+  .welcome-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 32px;
+  }
+
+  .welcome-letter {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+    text-align: left;
+    box-shadow: 0 8px 32px rgba(122,92,78,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    animation: fadeIn 1.2s ease;
+    max-width: 400px;
+  }
+
+  .letter-header {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .letter-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .letter-signature {
+    margin-top: 16px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose-deep);
+    font-size: 16px;
+    text-align: right;
+  }
+
+  /* EMAIL FORM */
+  .email-form {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 1.4s ease;
+  }
+
+  .form-label {
+    font-size: 13px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--beige-dark);
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: all 0.3s;
+    margin-bottom: 12px;
+  }
+
+  .form-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--brown));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.3);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(122,92,78,0.4); }
+
+  /* ===== HOME SCREEN ===== */
+  #screen-home {
+    background: var(--beige);
+  }
+
+  .home-header {
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-pale));
+    padding: 48px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 0; right: 0;
+    height: 40px;
+    background: var(--beige);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .user-greeting {
+    font-size: 13px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  .home-title span {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .home-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text-light);
+    margin-top: 8px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    padding: 32px 24px 16px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label span:first-child {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+  }
+
+  .progress-label span:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--beige-dark);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose-deep), var(--gold));
+    border-radius: 50px;
+    transition: width 1s ease;
+  }
+
+  /* NAV CARDS */
+  .nav-cards {
+    padding: 8px 24px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .nav-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1.5px solid transparent;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.06);
+    text-align: center;
+  }
+
+  .nav-card:hover, .nav-card:active {
+    border-color: var(--rose);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(122,92,78,0.12);
+  }
+
+  .nav-card-icon { font-size: 28px; margin-bottom: 8px; }
+
+  .nav-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--brown);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .nav-card-desc {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .nav-card.wide {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    padding: 16px 20px;
+  }
+
+  .nav-card.wide .nav-card-icon { margin-bottom: 0; font-size: 32px; }
+
+  /* ===== DAILY SCREEN ===== */
+  #screen-daily {
+    background: var(--beige);
+  }
+
+  .screen-header {
+    background: var(--white);
+    padding: 48px 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--beige-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .btn-back {
+    background: var(--beige);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brown);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .btn-back:hover { background: var(--rose-light); }
+
+  .screen-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+  }
+
+  .screen-header-text p {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .daily-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+
+  .daily-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.06);
+  }
+
+  .daily-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--brown);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .daily-card-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  .gratitude-inputs { display: flex; flex-direction: column; gap: 10px; }
+
+  .gratitude-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gratitude-number {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-pale));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brown);
+    flex-shrink: 0;
+  }
+
+  .daily-textarea {
+    width: 100%;
+    border: 1.5px solid var(--beige-dark);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--beige);
+    outline: none;
+    resize: none;
+    transition: all 0.3s;
+    min-height: 44px;
+  }
+
+  .daily-textarea:focus {
+    border-color: var(--rose);
+    background: var(--white);
+  }
+
+  .daily-textarea.large { min-height: 100px; }
+
+  .btn-save {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--brown));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.3);
+  }
+
+  .btn-save:hover { transform: translateY(-2px); }
+
+  /* ===== RETO 21 DAYS ===== */
+  #screen-reto {
+    background: var(--beige);
+  }
+
+  .reto-content {
+    padding: 24px;
+    padding-bottom: 40px;
+  }
+
+  .reto-intro {
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-pale));
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .reto-intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--brown);
+    line-height: 1.6;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .day-btn {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--beige-dark);
+    background: var(--white);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .day-btn.completed {
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px rgba(212,135,141,0.4);
+  }
+
+  .day-btn.today {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+  }
+
+  .day-reflection {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.06);
+  }
+
+  /* ===== MANIFESTO SCREEN ===== */
+  #screen-manifesto {
+    background: linear-gradient(160deg, var(--brown) 0%, #4a3830 100%);
+    color: white;
+  }
+
+  #screen-manifesto .screen-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  #screen-manifesto .screen-header-text h2 { color: white; }
+  #screen-manifesto .screen-header-text p { color: rgba(255,255,255,0.6); }
+  #screen-manifesto .btn-back { background: rgba(255,255,255,0.1); color: white; }
+
+  .manifesto-content {
+    padding: 32px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .manifesto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .manifesto-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .manifesto-line:last-child { border-bottom: none; }
+
+  .manifesto-line span {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .manifesto-signature {
+    margin-top: 32px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--rose);
+  }
+
+  /* ===== QUOTE SCREEN ===== */
+  #screen-quotes {
+    background: var(--beige);
+  }
+
+  .quotes-content {
+    padding: 24px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .quote-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(122,92,78,0.06);
+    border-left: 4px solid var(--rose);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--rose-light);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--brown);
+    margin-bottom: 12px;
+    padding-top: 16px;
+  }
+
+  .quote-author {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  /* SUCCESS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--brown);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(122,92,78,0.4);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .manifesto-line:nth-child(1) { animation-delay: 0.1s; }
+  .manifesto-line:nth-child(2) { animation-delay: 0.2s; }
+  .manifesto-line:nth-child(3) { animation-delay: 0.3s; }
+  .manifesto-line:nth-child(4) { animation-delay: 0.4s; }
+  .manifesto-line:nth-child(5) { animation-delay: 0.5s; }
+  .manifesto-line:nth-child(6) { animation-delay: 0.6s; }
+  .manifesto-line:nth-child(7) { animation-delay: 0.7s; }
+  .manifesto-line:nth-child(8) { animation-delay: 0.8s; }
+
+  /* GOLD SEPARATOR */
+  .gold-sep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0;
+  }
+
+  .gold-sep::before, .gold-sep::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light));
+  }
+
+  .gold-sep::after { background: linear-gradient(90deg, var(--gold-light), transparent); }
+  .gold-sep span { font-size: 14px; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ===== WELCOME SCREEN ===== -->
+<div id="screen-welcome" class="screen active">
+  <div class="wave-decoration">✦ ✦ ✦</div>
+  <div class="welcome-title">Volver a Mí</div>
+  <div class="welcome-subtitle">Experiencia Interactiva</div>
+  <div class="welcome-divider"></div>
+
+  <div class="welcome-letter">
+    <div class="letter-header">✦ Una Carta Para Ti ✦</div>
+    <p class="letter-text">
+      Si esta experiencia llegó a tus manos, no fue casualidad. Fue una cita que el universo tenía pendiente contigo.<br><br>
+      Yo sé lo que es sentir que te perdiste en el camino. Este diario nació de noches en el agua, de madrugadas donde lo único que tenía era fe y gratitud.<br><br>
+      Lo escribí para ti. Para quien siente que ya es muy tarde. Para quien carga demasiado. Para quien olvidó que merece volver a ser sí misma.
+    </p>
+    <div class="letter-signature">Con amor, Mayte Palacio ■</div>
+  </div>
+
+  <div class="email-form">
+    <label class="form-label">Tu nombre</label>
+    <input type="text" class="form-input" id="input-name" placeholder="¿Cómo te llamas?">
+    <label class="form-label">Tu email</label>
+    <input type="email" class="form-input" id="input-email" placeholder="tu@email.com">
+    <button class="btn-primary" onclick="startJourney()">Comenzar mi viaje 🌊</button>
+  </div>
+</div>
+
+<!-- ===== HOME SCREEN ===== -->
+<div id="screen-home" class="screen">
+  <div class="home-header">
+    <div class="user-greeting">Bienvenida de vuelta</div>
+    <div class="home-title" id="home-name">Hola, <span>hermosa</span></div>
+    <div class="home-quote">"Las tormentas no duran para siempre..."</div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Reto 21 días</span>
+      <span id="progress-text">0 / 21</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div class="nav-cards">
+    <div class="nav-card" onclick="showScreen('daily')">
+      <div class="nav-card-icon">✍️</div>
+      <div class="nav-card-title">Diario de hoy</div>
+      <div class="nav-card-desc">Escribe tus agradecimientos del día</div>
+    </div>
+    <div class="nav-card" onclick="showScreen('reto')">
+      <div class="nav-card-icon">📅</div>
+      <div class="nav-card-title">Reto 21 días</div>
+      <div class="nav-card-desc">Registra tu progreso diario</div>
+    </div>
+    <div class="nav-card" onclick="showScreen('manifesto')">
+      <div class="nav-card-icon">🌟</div>
+      <div class="nav-card-title">Mi Manifiesto</div>
+      <div class="nav-card-desc">Tu declaración de reinvención</div>
+    </div>
+    <div class="nav-card" onclick="showScreen('quotes')">
+      <div class="nav-card-icon">💛</div>
+      <div class="nav-card-title">Frases de Mayte</div>
+      <div class="nav-card-desc">Palabras que sanan</div>
+    </div>
+    <div class="nav-card wide" onclick="showScreen('daily')">
+      <div class="nav-card-icon">🌊</div>
+      <div>
+        <div class="nav-card-title">Comenzar el día con gratitud</div>
+        <div class="nav-card-desc">Dedica 10 minutos a ti misma hoy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAILY SCREEN ===== -->
+<div id="screen-daily" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('home')">←</button>
+    <div class="screen-header-text">
+      <h2>Mi Diario de Hoy</h2>
+      <p id="daily-date">Cargando fecha...</p>
+    </div>
+  </div>
+
+  <div class="daily-content">
+    <div class="daily-card">
+      <div class="daily-card-title">🙏 5 cosas por las que estoy agradecida</div>
+      <div class="daily-card-subtitle">Sé específica. Detalla el porqué.</div>
+      <div class="gratitude-inputs">
+        <div class="gratitude-input-wrap">
+          <div class="gratitude-number">1</div>
+          <textarea class="daily-textarea" id="g1" placeholder="Hoy agradezco..."></textarea>
+        </div>
+        <div class="gratitude-input-wrap">
+          <div class="gratitude-number">2</div>
+          <textarea class="daily-textarea" id="g2" placeholder="Hoy agradezco..."></textarea>
+        </div>
+        <div class="gratitude-input-wrap">
+          <div class="gratitude-number">3</div>
+          <textarea class="daily-textarea" id="g3" placeholder="Hoy agradezco..."></textarea>
+        </div>
+        <div class="gratitude-input-wrap">
+          <div class="gratitude-number">4</div>
+          <textarea class="daily-textarea" id="g4" placeholder="Hoy agradezco..."></textarea>
+        </div>
+        <div class="gratitude-input-wrap">
+          <div class="gratitude-number">5</div>
+          <textarea class="daily-textarea" id="g5" placeholder="Hoy agradezco..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="daily-card">
+      <div class="daily-card-title">💪 Cómo me sentí hoy</div>
+      <div class="daily-card-subtitle">Escribe desde el corazón, sin filtros.</div>
+      <textarea class="daily-textarea large" id="feelings" placeholder="Hoy me sentí..."></textarea>
+    </div>
+
+    <div class="daily-card">
+      <div class="daily-card-title">🌱 Mi afirmación del día</div>
+      <div class="daily-card-subtitle">Una frase poderosa para ti misma.</div>
+      <textarea class="daily-textarea" id="affirmation" placeholder="Hoy me digo a mí misma..."></textarea>
+    </div>
+
+    <div class="daily-card">
+      <div class="daily-card-title">✨ Mi logro de hoy</div>
+      <div class="daily-card-subtitle">Celebra cada paso, por pequeño que sea.</div>
+      <textarea class="daily-textarea" id="achievement" placeholder="Hoy logré..."></textarea>
+    </div>
+
+    <button class="btn-save" onclick="saveDaily()">Guardar mi día 🌸</button>
+  </div>
+</div>
+
+<!-- ===== RETO 21 DAYS ===== -->
+<div id="screen-reto" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('home')">←</button>
+    <div class="screen-header-text">
+      <h2>Reto 21 Días</h2>
+      <p>Comprométete contigo misma</p>
+    </div>
+  </div>
+
+  <div class="reto-content">
+    <div class="reto-intro">
+      <p>"21 días consecutivos de gratitud pueden transformar tu vida para siempre."<br>— Mayte Palacio</p>
+    </div>
+
+    <div class="days-grid" id="days-grid"></div>
+
+    <div class="day-reflection daily-card">
+      <div class="daily-card-title">📝 Reflexión del día <span id="reto-day-num" style="color:var(--gold)"></span></div>
+      <div class="daily-card-subtitle">¿Qué aprendiste hoy sobre la gratitud?</div>
+      <textarea class="daily-textarea large" id="reto-reflection" placeholder="Hoy aprendí que..."></textarea>
+      <br><br>
+      <button class="btn-save" onclick="completeDay()">Completar este día ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MANIFESTO SCREEN ===== -->
+<div id="screen-manifesto" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('home')">←</button>
+    <div class="screen-header-text">
+      <h2>Mi Manifiesto</h2>
+      <p>Tu declaración de reinvención</p>
+    </div>
+  </div>
+
+  <div class="manifesto-content">
+    <div class="manifesto-title">✦ Por Mayte Palacio ✦</div>
+
+    <div class="manifesto-line">Hoy decido <span>volver a mí.</span></div>
+    <div class="manifesto-line">Decido soltar lo que ya <span>no me sirve.</span></div>
+    <div class="manifesto-line">Decido poner límites <span>sin culpa.</span></div>
+    <div class="manifesto-line">Creo en mi historia aunque <span>no la entienda todavía.</span></div>
+    <div class="manifesto-line">Me permito caer. Me permito <span>no saber.</span></div>
+    <div class="manifesto-line">No necesito la aprobación de nadie para <span>ser quien soy.</span></div>
+    <div class="manifesto-line">Soy suficiente. Soy capaz. <span>Soy libre.</span></div>
+    <div class="manifesto-line">Y hoy, con gratitud en el corazón, <span>elijo volver a mí.</span></div>
+
+    <div class="manifesto-signature">— Mayte Palacio ■</div>
+  </div>
+</div>
+
+<!-- ===== QUOTES SCREEN ===== -->
+<div id="screen-quotes" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('home')">←</button>
+    <div class="screen-header-text">
+      <h2>Frases de Mayte</h2>
+      <p>Palabras que nacieron en el mar</p>
+    </div>
+  </div>
+
+  <div class="quotes-content">
+    <div class="quote-card">
+      <div class="quote-text">Las tormentas no duran para siempre… pero lo que aprendes en ellas, sí.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+    <div class="quote-card" style="border-left-color: var(--gold)">
+      <div class="quote-text">Lo material se pierde… pero la gratitud es una decisión que nadie puede quitarte.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">La gratitud transforma lo cotidiano en extraordinario.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+    <div class="quote-card" style="border-left-color: var(--gold)">
+      <div class="quote-text">La gratitud en la tormenta… es lo que te salva.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Hoy decides vivir desde la gratitud… y eso lo cambia todo.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+    <div class="quote-card" style="border-left-color: var(--gold)">
+      <div class="quote-text">La vida no te quita cosas… te hace espacio para lo que realmente importa.</div>
+      <div class="quote-author">— Mayte Palacio</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Guardado con amor 🌸</div>
+
+<script>
+  // State
+  let userName = '';
+  let completedDays = JSON.parse(localStorage.getItem('mp_days') || '[]');
+  let dailyEntries = JSON.parse(localStorage.getItem('mp_entries') || '{}');
+
+  function startJourney() {
+    const name = document.getElementById('input-name').value.trim();
+    const email = document.getElementById('input-email').value.trim();
+    if (!name) { alert('Por favor escribe tu nombre 💛'); return; }
+    if (!email || !email.includes('@')) { alert('Por favor escribe tu email 💛'); return; }
+    userName = name;
+    localStorage.setItem('mp_user', JSON.stringify({ name, email }));
+    document.getElementById('home-name').innerHTML = `Hola, <span>${name}</span>`;
+    updateProgress();
+    showScreen('home');
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (id === 'daily') {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('daily-date').textContent = now.toLocaleDateString('es-ES', options);
+      loadDailyEntries();
+    }
+
+    if (id === 'reto') buildDaysGrid();
+    if (id === 'home') updateProgress();
+  }
+
+  function updateProgress() {
+    const count = completedDays.length;
+    document.getElementById('progress-text').textContent = `${count} / 21`;
+    document.getElementById('progress-fill').style.width = `${(count / 21) * 100}%`;
+  }
+
+  function loadDailyEntries() {
+    const today = new Date().toDateString();
+    const entry = dailyEntries[today] || {};
+    ['g1','g2','g3','g4','g5','feelings','affirmation','achievement'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = entry[id] || '';
+    });
+  }
+
+  function saveDaily() {
+    const today = new Date().toDateString();
+    dailyEntries[today] = {
+      g1: document.getElementById('g1').value,
+      g2: document.getElementById('g2').value,
+      g3: document.getElementById('g3').value,
+      g4: document.getElementById('g4').value,
+      g5: document.getElementById('g5').value,
+      feelings: document.getElementById('feelings').value,
+      affirmation: document.getElementById('affirmation').value,
+      achievement: document.getElementById('achievement').value
+    };
+    localStorage.setItem('mp_entries', JSON.stringify(dailyEntries));
+    showToast('✓ Tu día quedó guardado con amor 🌸');
+  }
+
+  function buildDaysGrid() {
+    const grid = document.getElementById('days-grid');
+    grid.innerHTML = '';
+    const currentDay = completedDays.length + 1;
+    document.getElementById('reto-day-num').textContent = `${currentDay <= 21 ? currentDay : 21}`;
+
+    for (let i = 1; i <= 21; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'day-btn';
+      btn.textContent = i;
+      if (completedDays.includes(i)) btn.classList.add('completed');
+      else if (i === currentDay) btn.classList.add('today');
+      grid.appendChild(btn);
+    }
+  }
+
+  function completeDay() {
+    const currentDay = completedDays.length + 1;
+    if (currentDay > 21) { showToast('🎉 ¡Completaste los 21 días!'); return; }
+    if (!completedDays.includes(currentDay)) {
+      completedDays.push(currentDay);
+      localStorage.setItem('mp_days', JSON.stringify(completedDays));
+    }
+    buildDaysGrid();
+    updateProgress();
+
+    if (currentDay === 7) showToast('🌟 ¡Primera semana completada! ¡Eres imparable!');
+    else if (currentDay === 14) showToast('💛 ¡Segunda semana! ¡Qué poderosa eres!');
+    else if (currentDay === 21) showToast('🎉 ¡21 días! ¡Lo lograste! Eres extraordinaria.');
+    else showToast(`✓ Día ${currentDay} completado 🌸`);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // Init — check if returning user
+  window.onload = () => {
+    const saved = localStorage.getItem('mp_user');
+    if (saved) {
+      const user = JSON.parse(saved);
+      userName = user.name;
+      document.getElementById('home-name').innerHTML = `Hola, <span>${user.name}</span>`;
+      updateProgress();
+      showScreen('home');
+    }
+  };
+</script>
+</body>
+</html>
